@@ -4,13 +4,13 @@ Microservicio responsable de administrar productos ecologicos, categorias, busqu
 
 ## Responsable
 
-| Campo | Detalle |
-| --- | --- |
-| Responsable principal | Benjamín Espinoza |
-| Rama de trabajo | `feature/ms-catalogo` |
-| Base de datos | `bd_catalogo` |
-| Puerto local | `8084` |
-| URL base local | `http://localhost:8084` |
+| Campo                 | Detalle                 |
+| --------------------- | ----------------------- |
+| Responsable principal | Benjamín Espinoza       |
+| Rama de trabajo       | `feature/ms-catalogo`   |
+| Base de datos         | `bd_catalogo`           |
+| Puerto local          | `8084`                  |
+| URL base local        | `http://localhost:8084` |
 
 ## Que hace
 
@@ -27,7 +27,6 @@ Microservicio responsable de administrar productos ecologicos, categorias, busqu
 - Spring Boot
 - Spring Web
 - Spring Data JPA / Hibernate
-
 - MySQL
 - Maven
 - JUnit
@@ -68,43 +67,35 @@ COLLATE utf8mb4_unicode_ci;
 
 ## Como ejecutar
 
-Desde la raiz del repositorio:
+Desde la raiz de este repositorio:
 
 ```powershell
-cd .\ms-catalogo\
 .\mvnw.cmd spring-boot:run
 ```
 
 ## Como probar
 
 ```powershell
-.\mvnw.cmd test
-```
-
-O entrando al directorio (recomendado):
-
-```powershell
-cd .\ms-catalogo\
 .\mvnw.cmd clean test
 ```
 
 ## Endpoints principales
 
-| Metodo | Ruta | Uso |
-| --- | --- | --- |
-| POST | `/api/productos` | Crear producto |
-| GET | `/api/productos` | Listar productos |
-| GET | `/api/productos/{id}` | Consultar producto por ID |
-| PUT | `/api/productos/{id}` | Actualizar producto |
-| DELETE | `/api/productos/{id}` | Eliminar producto |
-| GET | `/api/productos/buscar` | Buscar por palabra clave, categoria o precio |
-| GET | `/api/productos/ecologicos` | Buscar por atributo ecologico |
-| POST | `/api/categorias` | Crear categoria |
-| GET | `/api/categorias` | Listar categorias |
-| GET | `/api/categorias/{id}` | Consultar categoria |
-| PUT | `/api/categorias/{id}` | Actualizar categoria |
-| DELETE | `/api/categorias/{id}` | Eliminar categoria |
-| POST | `/api/resenas` | Registrar resena |
+| Metodo | Ruta                        | Uso                                          |
+| ------ | --------------------------- | -------------------------------------------- |
+| POST   | `/api/productos`            | Crear producto                               |
+| GET    | `/api/productos`            | Listar productos                             |
+| GET    | `/api/productos/{id}`       | Consultar producto por ID                    |
+| PUT    | `/api/productos/{id}`       | Actualizar producto                          |
+| DELETE | `/api/productos/{id}`       | Eliminar producto                            |
+| GET    | `/api/productos/buscar`     | Buscar por palabra clave, categoria o precio |
+| GET    | `/api/productos/ecologicos` | Buscar por atributo ecologico                |
+| POST   | `/api/categorias`           | Crear categoria                              |
+| GET    | `/api/categorias`           | Listar categorias                            |
+| GET    | `/api/categorias/{id}`      | Consultar categoria                          |
+| PUT    | `/api/categorias/{id}`      | Actualizar categoria                         |
+| DELETE | `/api/categorias/{id}`      | Eliminar categoria                           |
+| POST   | `/api/resenas`              | Registrar resena                             |
 
 ## Ejemplo de uso
 
@@ -124,16 +115,17 @@ GET http://localhost:8084/api/productos/ecologicos?atributoEcologico=biodegradab
 
 ### Casos de uso
 
-![Casos de uso MS Catalogo](../docs/diagramas/casos-uso/diagrama-casos-uso-ms-catalogo.png)
+![Casos de uso MS Catalogo](https://raw.githubusercontent.com/Nachovn12/ecomarket-spa-docs/main/docs/diagramas/casos-uso/diagrama-casos-uso-ms-catalogo.png)
 
 ### Diagrama de clases
 
-![Diagrama de clases MS Catalogo](../docs/diagramas/clases/diagrama-clases-ms-catalogo.png)
+![Diagrama de clases MS Catalogo](https://raw.githubusercontent.com/Nachovn12/ecomarket-spa-docs/main/docs/diagramas/clases/diagrama-clases-ms-catalogo.png)
 
 ## Documentacion relacionada
 
-- `../docs/postman/evidencia-logistica-catalogo-sprint3.md`
-- `../docs/evidencias-tecnicas/01d_auditoria_sprint1_codigo_hu_tareas.md`
-- `../docs/evidencias-tecnicas/01c_auditoria_sprint2_codigo_hu_tareas.md`
-- `../docs/evidencias-tecnicas/01b_auditoria_sprint3_codigo_hu_tareas.md`
-- `../docs/arquitectura/bases-datos-mysql.md`
+- [Evidencia Postman](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/postman/evidencia-postman.md)
+- [Evidencias tecnicas](https://github.com/Nachovn12/ecomarket-spa-docs/tree/main/docs/evidencias-tecnicas)
+- [Arquitectura de microservicios](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/arquitectura/arquitectura-microservicios.md)
+- [Bases de datos MySQL](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/arquitectura/bases-datos-mysql.md)
+- [HATEOAS](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/hateoas/documentacion-hateoas-base.md)
+- [Repositorio de documentacion](https://github.com/Nachovn12/ecomarket-spa-docs)

@@ -92,7 +92,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <excludes>`n                        <exclude>**/service/*ClientService.class</exclude>
+                    <excludes>
                         <exclude>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
@@ -166,7 +166,8 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <excludes>`n                        <exclude>**/service/*ClientService.class</exclude>
+                    <excludes>
+                        <exclude>**/service/*ClientService.class</exclude>
                         <exclude>com/ecomarket/catalogo/dto/**</exclude>
                         <exclude>com/ecomarket/catalogo/model/**</exclude>
                         <exclude>com/ecomarket/catalogo/exception/**</exclude>
