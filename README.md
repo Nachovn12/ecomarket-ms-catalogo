@@ -4,12 +4,12 @@ Microservicio responsable de administrar productos ecologicos, categorias, busqu
 
 ## Responsable
 
-| Campo                 | Detalle                 |
-| --------------------- | ----------------------- |
-| Responsable principal | Benjamín Espinoza       |
-| Rama de trabajo       | `feature/ms-catalogo`   |
-| Base de datos         | `bd_catalogo`           |
-| Puerto local          | `8084`                  |
+| Campo                 | Detalle               |
+| --------------------- | --------------------- |
+| Responsable principal | Benjamin Espinoza     |
+| Rama de trabajo       | `feature/ms-catalogo` |
+| Base de datos         | `bd_catalogo`         |
+| Puerto local          | `8084`                |
 | URL base local        | `http://localhost:8084` |
 
 ## Que hace
@@ -19,17 +19,20 @@ Microservicio responsable de administrar productos ecologicos, categorias, busqu
 - Permite buscar productos por palabra clave, categoria y rango de precio.
 - Permite consultar productos por atributo ecologico.
 - Registra resenas de productos comprados.
-- Expone respuestas REST con validaciones, manejo de errores.
+- Expone respuestas REST con validaciones y manejo global de errores.
 
 ## Tecnologias
 
 - Java 25
-- Spring Boot
-- Spring Web
+- Spring Boot 4.0.6
+- Spring Web MVC
 - Spring Data JPA / Hibernate
 - MySQL
+- Lombok
+- Swagger UI
+- Spring Actuator
 - Maven
-- JUnit
+- JUnit + JaCoCo
 
 ## Estructura CSR
 
@@ -41,23 +44,19 @@ Microservicio responsable de administrar productos ecologicos, categorias, busqu
 
 ## Configuracion
 
-El archivo principal de configuracion esta en:
-
 ```text
 src/main/resources/application.properties
 ```
 
-Valores principales:
-
 ```properties
 spring.application.name=ms-catalogo
 server.port=8084
-spring.datasource.url=${CATALOGO_DB_URL:jdbc:mysql://localhost:3306/bd_catalogo?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago}
+spring.datasource.url=${CATALOGO_DB_URL:jdbc:mysql://localhost:3306/bd_catalogo}
 spring.datasource.username=${DB_USER:root}
 spring.datasource.password=${DB_PASSWORD:}
 ```
 
-Antes de ejecutar, crear o verificar la base de datos:
+Crear la base de datos antes de ejecutar:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS bd_catalogo
@@ -66,8 +65,6 @@ COLLATE utf8mb4_unicode_ci;
 ```
 
 ## Como ejecutar
-
-Desde la raiz de este repositorio:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -79,33 +76,68 @@ Desde la raiz de este repositorio:
 .\mvnw.cmd clean test
 ```
 
-## Endpoints principales
+## Reporte de cobertura JaCoCo
 
-| Metodo | Ruta                        | Uso                                          |
-| ------ | --------------------------- | -------------------------------------------- |
-| POST   | `/api/productos`            | Crear producto                               |
-| GET    | `/api/productos`            | Listar productos                             |
-| GET    | `/api/productos/{id}`       | Consultar producto por ID                    |
-| PUT    | `/api/productos/{id}`       | Actualizar producto                          |
-| DELETE | `/api/productos/{id}`       | Eliminar producto                            |
-| GET    | `/api/productos/buscar`     | Buscar por palabra clave, categoria o precio |
-| GET    | `/api/productos/ecologicos` | Buscar por atributo ecologico                |
-| POST   | `/api/categorias`           | Crear categoria                              |
-| GET    | `/api/categorias`           | Listar categorias                            |
-| GET    | `/api/categorias/{id}`      | Consultar categoria                          |
-| PUT    | `/api/categorias/{id}`      | Actualizar categoria                         |
-| DELETE | `/api/categorias/{id}`      | Eliminar categoria                           |
-| POST   | `/api/resenas`              | Registrar resena                             |
+Ejecutar el siguiente comando para generar el reporte:
+
+```powershell
+.\mvnw.cmd clean test jacoco:report
+```
+
+El reporte HTML se genera en:
+
+```text
+target/site/jacoco/index.html
+```
+
+Abrir ese archivo en el navegador para ver la cobertura de codigo por clase, metodo y linea.
+
+> **Nota:** Los puertos 8080 y 8082 estan reservados y no deben usarse. Este microservicio corre en el puerto `8084`.
+
+## Swagger UI
+
+```
+http://localhost:8084/doc/swagger-ui.html
+```
+
+## Endpoints
+
+### Productos — `/api/productos`
+
+| Metodo | Ruta                        | Descripcion                                              |
+| ------ | --------------------------- | -------------------------------------------------------- |
+| POST   | `/api/productos`            | Crear producto (SKU unico)                               |
+| GET    | `/api/productos`            | Listar todos los productos                               |
+| GET    | `/api/productos/{id}`       | Obtener producto por ID                                  |
+| PUT    | `/api/productos/{id}`       | Actualizar producto                                      |
+| DELETE | `/api/productos/{id}`       | Eliminar producto                                        |
+| GET    | `/api/productos/buscar`     | Buscar por `?palabraClave=`, `?idCategoria=`, `?precioMinimo=&precioMaximo=` |
+| GET    | `/api/productos/ecologicos` | Buscar ecologicos `?atributoEcologico=biodegradable`     |
+
+### Categorias — `/api/categorias`
+
+| Metodo | Ruta                   | Descripcion              |
+| ------ | ---------------------- | ------------------------ |
+| POST   | `/api/categorias`      | Crear categoria          |
+| GET    | `/api/categorias`      | Listar categorias        |
+| GET    | `/api/categorias/{id}` | Obtener categoria por ID |
+| PUT    | `/api/categorias/{id}` | Actualizar categoria     |
+| DELETE | `/api/categorias/{id}` | Eliminar categoria       |
+
+### Resenas — `/api/resenas`
+
+| Metodo | Ruta              | Descripcion             |
+| ------ | ----------------- | ----------------------- |
+| POST   | `/api/resenas`    | Crear resena (1-5 estrellas) |
+| GET    | `/api/resenas`    | Listar resenas          |
+| GET    | `/api/resenas/{id}` | Obtener resena por ID |
+| DELETE | `/api/resenas/{id}` | Eliminar resena       |
 
 ## Ejemplo de uso
-
-Listar productos:
 
 ```http
 GET http://localhost:8084/api/productos
 ```
-
-Buscar productos ecologicos:
 
 ```http
 GET http://localhost:8084/api/productos/ecologicos?atributoEcologico=biodegradable
@@ -127,5 +159,4 @@ GET http://localhost:8084/api/productos/ecologicos?atributoEcologico=biodegradab
 - [Evidencias tecnicas](https://github.com/Nachovn12/ecomarket-spa-docs/tree/main/docs/evidencias-tecnicas)
 - [Arquitectura de microservicios](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/arquitectura/arquitectura-microservicios.md)
 - [Bases de datos MySQL](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/arquitectura/bases-datos-mysql.md)
-- [HATEOAS](https://github.com/Nachovn12/ecomarket-spa-docs/blob/main/docs/hateoas/documentacion-hateoas-base.md)
 - [Repositorio de documentacion](https://github.com/Nachovn12/ecomarket-spa-docs)
