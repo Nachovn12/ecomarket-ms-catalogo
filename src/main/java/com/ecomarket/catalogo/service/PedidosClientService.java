@@ -1,5 +1,6 @@
 package com.ecomarket.catalogo.service;
 
+import com.ecomarket.catalogo.security.JwtProvider;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +26,7 @@ public class PedidosClientService {
     private static final Logger log = LoggerFactory.getLogger(PedidosClientService.class);
 
     private final RestTemplate restTemplate;
+    private final JwtProvider jwtProvider;
 
     @Value("${ms.pedidos.url}")
     private String msPedidosUrl;
@@ -38,6 +40,7 @@ public class PedidosClientService {
         log.info("Llamando a MS Pedidos y Ventas. url={}", url);
         try {
             HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + jwtProvider.generarTokenServicio("SISTEMA"));
             headers.set("X-Rol-Usuario", "SISTEMA");
             HttpEntity<Void> entity = new HttpEntity<>(headers);
             @SuppressWarnings("unchecked")
@@ -65,6 +68,7 @@ public class PedidosClientService {
         log.info("Verificando compra del cliente {} para el producto {}. url={}", idCliente, idProducto, url);
         try {
             HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", "Bearer " + jwtProvider.generarTokenServicio("SISTEMA"));
             headers.set("X-Rol-Usuario", "SISTEMA");
             HttpEntity<Void> entity = new HttpEntity<>(headers);
             

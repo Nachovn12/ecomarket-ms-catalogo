@@ -23,6 +23,6 @@ class MsCatalogoApplicationTests {
     void mainEjecutaAplicacion() {
         // Verifica que el punto de entrada de la aplicación ejecuta correctamente.
         System.setProperty("spring.profiles.active", "test");
-        MsCatalogoApplication.main(new String[]{});
+        MsCatalogoApplication.main(new String[]{"--server.port=0"});
     }
 }

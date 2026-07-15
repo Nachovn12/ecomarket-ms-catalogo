@@ -33,6 +33,9 @@ public class PedidosClientServiceTest {
     @Mock
     private RestTemplate restTemplate;
 
+    @Mock
+    private com.ecomarket.catalogo.security.JwtProvider jwtProvider;
+
     @InjectMocks
     private PedidosClientService pedidosClientService;
 
@@ -40,6 +43,7 @@ public class PedidosClientServiceTest {
     void setUp() {
         // Inyectar URL simulada del MS Pedidos y Ventas
         ReflectionTestUtils.setField(pedidosClientService, "msPedidosUrl", "http://localhost:8091");
+        org.mockito.Mockito.lenient().when(jwtProvider.generarTokenServicio(anyString())).thenReturn("token-servicio-simulado");
     }
 
     // ─── PING: Healthcheck con MS Pedidos ──────────────────────────────────────

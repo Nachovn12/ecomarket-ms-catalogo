@@ -104,7 +104,8 @@ public class CategoriaController {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Categoria eliminada", content = @Content),
-            @ApiResponse(responseCode = "404", description = "Categoria no encontrada", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Categoria no encontrada", content = @Content),
+            @ApiResponse(responseCode = "409", description = "La categoría tiene productos asociados y no se puede eliminar", content = @Content)
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarCategoria(

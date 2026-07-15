@@ -19,11 +19,14 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
+
 /**
  * Pruebas unitarias de ProductoController usando @WebMvcTest.
  * Datos alineados al dominio del marketplace EcoMarket SPA.
  */
-@WebMvcTest(ProductoController.class)
+@WebMvcTest(controllers = ProductoController.class, excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = com.ecomarket.catalogo.security.JwtAuthenticationFilter.class))
 public class ProductoControllerTest {
 
     @Autowired

@@ -21,11 +21,18 @@ public class OpenApiConfig {
         public OpenAPI customOpenAPI() {
                 return new OpenAPI()
                                 .info(new Info()
-                                                .title("MS Catálogo API")
+                                                .title("MS CatÃ¡logo API")
                                                 .version("1.0.0")
-                                                .description("API del microservicio de Catálogo. Gestiona categorías, productos y reseñas de EcoMarket SPA."))
+                                                .description("API del microservicio de CatÃ¡logo. Gestiona categorÃ­as, productos y reseÃ±as de EcoMarket SPA."))
                                 .servers(List.of(
                                                 new Server().url("http://localhost:8084").description("Servidor local"),
-                                                new Server().url("http://localhost:8081").description("API Gateway")));
-        }
+                                                new Server().url("http://localhost:8081").description("API Gateway")))
+                .components(new io.swagger.v3.oas.models.Components()
+                        .addSecuritySchemes("bearerAuth", new io.swagger.v3.oas.models.security.SecurityScheme()
+                                .type(io.swagger.v3.oas.models.security.SecurityScheme.Type.HTTP)
+                                .scheme("bearer")
+                                .bearerFormat("JWT")))
+                .addSecurityItem(new io.swagger.v3.oas.models.security.SecurityRequirement().addList("bearerAuth"));
+    }
 }
+

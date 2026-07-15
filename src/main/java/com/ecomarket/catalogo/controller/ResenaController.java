@@ -40,7 +40,8 @@ public class ResenaController {
                     content = @Content(schema = @Schema(implementation = ResenaResponseDTO.class))),
             @ApiResponse(responseCode = "400", description = "Datos invalidos o calificacion fuera de rango",
                     content = @Content),
-            @ApiResponse(responseCode = "404", description = "Producto no encontrado", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Producto no encontrado", content = @Content),
+            @ApiResponse(responseCode = "409", description = "El cliente no ha comprado el producto o ya registró reseña", content = @Content)
     })
     @PostMapping
     public ResponseEntity<ResenaResponseDTO> crearResena(@Valid @RequestBody ResenaRequestDTO dto) {
